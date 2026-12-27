@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusMate AI — Your Smart Campus Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">CM</div>
+        <div>
+          <h2>CampusMate AI</h2>
+          <p>Smart Campus Hub</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-tab="assistant">AI Assistant</button>
+        <button class="nav-btn" data-tab="notices">Smart Notices</button>
+        <button class="nav-btn" data-tab="events">Events & Workshops</button>
+        <button class="nav-btn" data-tab="support">Help & Support</button>
+        <button class="nav-btn" data-tab="opportunities">Internships & More</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p><strong>Topic:</strong> Campus & Community</p>
+        <p>Buildathon 2026 • IIT Patna</p>
+        <p class="creator">Built by Subham Mondal</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">AI Campus Assistant</h1>
+          <p id="page-subtitle">Ask anything about exams, assignments, rules, hostel, library, or campus life.</p>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-pill"><span id="stat-notices">0</span> Notices</div>
+          <div class="stat-pill"><span id="stat-events">0</span> Events</div>
+          <div class="stat-pill"><span id="stat-tickets">0</span> Open Tickets</div>
+        </div>
+      </header>
+
+      <!-- 1. AI Campus Assistant -->
+      <section id="tab-assistant" class="tab-section active">
+        <div class="card chat-card">
+          <div class="chat-suggestions">
+            <button class="chip" data-q="When are the semester exams?">Exams schedule?</button>
+            <button class="chip" data-q="What is the minimum attendance rule?">Attendance rule</button>
+            <button class="chip" data-q="Library timings and borrowing limit?">Library info</button>
+            <button class="chip" data-q="How to report a hostel Wi-Fi issue?">Wi-Fi issue</button>
+            <button class="chip" data-q="Upcoming hackathons and internships?">Opportunities</button>
+          </div>
+
+          <div id="chat-messages" class="chat-messages">
+            <div class="message bot">
+              <strong>CampusMate AI:</strong> Hi! I'm your smart campus assistant. Ask me about exams, attendance, assignments, library, hostel, scholarships, events, or internships!
+            </div>
+          </div>
+
+          <form id="chat-form" class="chat-form">
+            <input
+              type="text"
+              id="chat-input"
+              placeholder="Type your campus question here..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn-primary">Ask AI</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 2. Smart Notice Board -->
+      <section id="tab-notices" class="tab-section">
+        <div class="section-controls">
+          <input type="text" id="notice-search" placeholder="Search notices..." />
+          <select id="notice-filter">
+            <option value="All">All Categories</option>
+            <option value="Exams">Exams</option>
+            <option value="Academic">Academic</option>
+            <option value="Hostel">Hostel</option>
+            <option value="General">General</option>
+          </select>
+        </div>
+
+        <div id="notices-list" class="grid-list"></div>
+
+        <div class="card form-card">
+          <h3>Post a Notice</h3>
+          <form id="notice-form" class="inline-form">
+            <input type="text" id="notice-title" placeholder="Notice title" required />
+            <select id="notice-category">
+              <option value="Academic">Academic</option>
+              <option value="Exams">Exams</option>
+              <option value="Hostel">Hostel</option>
+              <option value="General">General</option>
+            </select>
+            <select id="notice-priority">
+              <option value="Normal">Normal</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+            <textarea id="notice-body" placeholder="Short notice details..." required></textarea>
+            <button type="submit" class="btn-primary">Add Notice</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 3. Events & Workshops -->
+      <section id="tab-events" class="tab-section">
+        <div id="events-list" class="grid-list"></div>
+      </section>
+
+      <!-- 4. Student Help & Support -->
+      <section id="tab-support" class="tab-section">
+        <div class="card form-card">
+          <h3>Report a Campus Problem / Request Help</h3>
+          <form id="ticket-form" class="inline-form">
+            <input type="text" id="ticket-title" placeholder="Issue title (e.g., Hostel B Wi-Fi down)" required />
+            <select id="ticket-category">
+              <option value="Wi-Fi / Tech">Wi-Fi / Tech</option>
+              <option value="Hostel">Hostel</option>
+              <option value="Water / Electricity">Water / Electricity</option>
+              <option value="Cleanliness">Cleanliness</option>
+              <option value="Academic Help">Academic Help</option>
+            </select>
+            <input type="text" id="ticket-location" placeholder="Location (e.g., Block B, Room 204)" required />
+            <select id="ticket-priority">
+              <option value="Medium">Medium Priority</option>
+              <option value="High">High Priority</option>
+              <option value="Low">Low Priority</option>
+            </select>
+            <textarea id="ticket-desc" placeholder="Describe the issue briefly..." required></textarea>
+            <button type="submit" class="btn-primary">Submit Ticket</button>
+          </form>
+        </div>
+
+        <div id="tickets-list" class="grid-list"></div>
+      </section>
+
+      <!-- 5. Internship & Opportunity Finder -->
+      <section id="tab-opportunities" class="tab-section">
+        <div class="section-controls">
+          <input type="text" id="opp-search" placeholder="Search by role, company, or skill..." />
+          <select id="opp-filter">
+            <option value="All">All Skills</option>
+            <option value="Web Dev">Web Dev</option>
+            <option value="AI/ML">AI/ML</option>
+            <option value="Python">Python</option>
+            <option value="Hackathon">Hackathon</option>
+          </select>
+        </div>
+
+        <div id="opps-list" class="grid-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
